@@ -67,8 +67,8 @@ flowchart TD
     A[Action]
 
     A -.->|refinement 0..*| B[[Constraint]]
-    A -->|includedIn 1| C[Action]
-    A -.->|implies 0..*| D[Action]
+    A -->|includedIn 1| A
+    A -.->|implies 0..*| A
 ```
 
 ***
