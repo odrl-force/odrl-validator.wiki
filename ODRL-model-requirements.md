@@ -107,6 +107,8 @@ flowchart TD
 
 ### Action
 
+An Action (**except for use and transfer**) MUST have one includedIn property value
+
 ```mermaid
 %%{ init: { "theme": "neutral" } }%%
 flowchart TD
@@ -114,8 +116,8 @@ flowchart TD
     A[Action]
 
     A -.->|refinement 0..*| B[[Constraint]]
-    A -.->|implies 0..*| A
-    A -->|includedIn 1| A
+    A -.->|implies 0..*| C[[Action]]
+    A -->|includedIn 1| C[[Action]]
 
 ```
 
