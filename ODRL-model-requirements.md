@@ -40,7 +40,7 @@ flowchart TD
 
     A -.->|failure 0..*| E[Rule]
     A -.->|constraint 0..*| F[[Constraint]]
-    A -.->|uid 0..1| G[[IRI](uid: IRI)]
+    A -.->|uid 0..1| G[uid: IRI]
 
 ```
 
