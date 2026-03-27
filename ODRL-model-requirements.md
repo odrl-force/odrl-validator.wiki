@@ -34,23 +34,42 @@ flowchart TD
 
     A[odrl:Permission]
 
-    A -. assignee .-> B[Party]
-    A -- action --> C[Action]
-    A -- asset --> D[Asset]
+    A -. assignee .-> B[[Party]]
+    A -- action --> C[[Action]]
+    A -- asset --> D[[Asset]]
+
 ```
 
 * Duty
+
 * Prohibition
 
 ***
 
 ### Offer
-
-
+MUST have one assigner property value
 
 ***
 
 ### Agreement
+
+MUST have one assigner property value 
+MUST have one assignee property value
+
+***
+
+### Action
+
+```mermaid
+%%{ init: { "theme": "neutral" } }%%
+flowchart TD
+
+    A[Action]
+
+    A -.->|refinement 0..*| B[[Constraint]]
+    A -->|includedIn 1| C[Action]
+    A -.->|implies 0..*| D[Action]
+```
 
 ***
 
@@ -62,14 +81,15 @@ flowchart TD
 
     A[odrl:Constraint]
 
-    A -- leftOperand --> B[Left Operand]
-    A -- operator --> C[Operator]
-    A -- rightOperand -->  D[XOR]
-    D --> E[rightOperand]
-    D --> F[rightOperandReference]
+    A --> B[uid: IRI]
+    A -- leftOperand --> C[Left Operand]
+    A -- operator --> D[Operator]
+    A -- rightOperand -->  E[XOR]
+    D --> F[rightOperand]
+    D --> G[rightOperandReference]
 
-    A -. unit .-> G[unit: IRI]
-    A -.-> H[dataType]
-    A -.-> I[status]
+    A -. unit .-> H[unit: IRI]
+    A -.-> I[dataType]
+    A -.-> J[status]
 
 ```
