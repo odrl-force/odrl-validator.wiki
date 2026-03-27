@@ -38,6 +38,10 @@ flowchart TD
     A -- action --> C[[Action]]
     A -- asset --> D[[Asset]]
 
+    A -.->|failure 0..*| E[Rule]
+    A -.->|constraint 0..*| F[[Constraint]]
+    A -.->|uid 0..1| G[[IRI](uid: IRI)]
+
 ```
 
 * Duty
@@ -54,6 +58,7 @@ MUST have one assigner property value
 ### Agreement
 
 MUST have one assigner property value 
+
 MUST have one assignee property value
 
 ***
@@ -69,6 +74,7 @@ flowchart TD
     A -.->|refinement 0..*| B[[Constraint]]
     A -->|includedIn 1| A
     A -.->|implies 0..*| A
+
 ```
 
 ***
@@ -85,8 +91,8 @@ flowchart TD
     A -- leftOperand --> C[Left Operand]
     A -- operator --> D[Operator]
     A -- rightOperand -->  E[XOR]
-    D --> F[rightOperand]
-    D --> G[rightOperandReference]
+    E --> F[rightOperand]
+    E --> G[rightOperandReference]
 
     A -. unit .-> H[unit: IRI]
     A -.-> I[dataType]
