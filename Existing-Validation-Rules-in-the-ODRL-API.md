@@ -9,10 +9,10 @@ The [validator](https://github.com/oeg-upm/licensius/blob/master/odrlapi/src/mai
 1. [Validation01](https://github.com/oeg-upm/licensius/blob/master/odrlapi/src/main/java/oeg/odrlapi/validator/Validation01.java) – Policy existence  
 2. [Validation03](https://github.com/oeg-upm/licensius/blob/master/odrlapi/src/main/java/oeg/odrlapi/validator/Validation03.java) – Type consistency  
 3. [Validation04](https://github.com/oeg-upm/licensius/blob/master/odrlapi/src/main/java/oeg/odrlapi/validator/Validation04.java) – Permission cardinality  
-4. [Validation05](https://github.com/oeg-upm/licensius/blob/master/odrlapi/src/main/java/oeg/odrlapi/validator/Validation05.java) – Offer assigner constraint  
+4. [Validation05](https://github.com/oeg-upm/licensius/blob/master/odrlapi/src/main/java/oeg/odrlapi/validator/Validation05.java) – Assigner in Offer rules  
 5. [Validation06](https://github.com/oeg-upm/licensius/blob/master/odrlapi/src/main/java/oeg/odrlapi/validator/Validation06.java) – Logical constraints  
-6. [Validation07](https://github.com/oeg-upm/licensius/blob/master/odrlapi/src/main/java/oeg/odrlapi/validator/Validation07.java) – Vocabulary validation  
-7. [Validation08](https://github.com/oeg-upm/licensius/blob/master/odrlapi/src/main/java/oeg/odrlapi/validator/Validation08.java) – Collection constraints  
+6. [Validation07](https://github.com/oeg-upm/licensius/blob/master/odrlapi/src/main/java/oeg/odrlapi/validator/Validation07.java) – Controlled vocabulary
+7. [Validation08](https://github.com/oeg-upm/licensius/blob/master/odrlapi/src/main/java/oeg/odrlapi/validator/Validation08.java) – Collection refinement 
 8. [Validation09](https://github.com/oeg-upm/licensius/blob/master/odrlapi/src/main/java/oeg/odrlapi/validator/Validation09.java) – Remedy constraint  
 9. [ValidationSHACL](https://github.com/oeg-upm/licensius/blob/master/odrlapi/src/main/java/oeg/odrlapi/validator/ValidationSHACL.java) – SHACL-based validation  
 
