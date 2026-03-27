@@ -34,24 +34,45 @@ flowchart TD
 
     A[odrl:Permission]
 
-    A -. assignee .-> B[[Party]]
-    A -- action --> C[[Action]]
-    A -- asset --> D[[Asset]]
+    A -.->|assigner 0..1| B[[Party]]
+    A -.->|assignee 0..1| B[[Party]]
+    A -- action 1 --> C[[Action]]
+    A -- target 1 --> D[[Asset]]
 
-    A -.->|failure 0..*| E[Rule]
+    A -.->|failure 0..*| E[[Rule]]
     A -.->|constraint 0..*| F[[Constraint]]
     A -.->|uid 0..1| G[uid: IRI]
 
+    A -.->|duty 0..*| E[[Duty]]
+
 ```
 
-* Duty
-
-* Prohibition
 
 ***
 
 ### Offer
 MUST have one assigner property value
+
+* Permission
+```mermaid 
+%%{ init: { "theme": "neutral" } }%%
+flowchart TD
+
+    A[odrl:Permission]
+
+    A -->|assigner 1| B[[Party]]
+    A -.->|assignee 0..1| B[[Party]]
+    A -- action 1 --> C[[Action]]
+    A -- target 1 --> D[[Asset]]
+
+    A -.->|failure 0..*| E[[Rule]]
+    A -.->|constraint 0..*| F[[Constraint]]
+    A -.->|uid 0..1| G[uid: IRI]
+
+    A -.->|duty 0..*| E[[Duty]]
+
+```
+
 
 ***
 
@@ -60,6 +81,27 @@ MUST have one assigner property value
 MUST have one assigner property value 
 
 MUST have one assignee property value
+
+* Permission
+```mermaid 
+%%{ init: { "theme": "neutral" } }%%
+flowchart TD
+
+    A[odrl:Permission]
+
+    A -->|assigner 1| B[[Party]]
+    A -->|assignee 1| B[[Party]]
+    A -- action 1 --> C[[Action]]
+    A -- target 1 --> D[[Asset]]
+
+    A -.->|failure 0..*| E[[Rule]]
+    A -.->|constraint 0..*| F[[Constraint]]
+    A -.->|uid 0..1| G[uid: IRI]
+
+    A -.->|duty 0..*| E[[Duty]]
+
+```
+
 
 ***
 
@@ -72,8 +114,8 @@ flowchart TD
     A[Action]
 
     A -.->|refinement 0..*| B[[Constraint]]
-    A -->|includedIn 1| A
     A -.->|implies 0..*| A
+    A -->|includedIn 1| A
 
 ```
 
