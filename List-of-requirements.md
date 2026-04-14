@@ -4,7 +4,7 @@ This document defines the requirements that must be implemented in the ODRL vali
 
 ## Functional requirements
 
-- [ ] **R01 – A policy must include at least one rule (permission, prohibition or duty)**  
+- [x] **R01 – A policy must include at least one rule (permission, prohibition or duty)**  
   Implementation: SHACL rule  
   Test: X, X, X
 
