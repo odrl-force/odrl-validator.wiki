@@ -1,5 +1,3 @@
-# List of Requirements
-
 This document defines the requirements that must be implemented in the ODRL validator.
 
 ## Functional requirements
