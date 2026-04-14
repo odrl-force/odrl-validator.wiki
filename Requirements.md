@@ -1,6 +1,6 @@
 This document defines the requirements that must be implemented in the ODRL validator.
 
-## Functional requirements
+## Policy Structure and Typing Requirements
 
 - [x] **R01 – A policy must include at least one rule (permission, prohibition or duty)**  
   Implementation: SHACL rule  
@@ -38,21 +38,26 @@ This document defines the requirements that must be implemented in the ODRL vali
 
 <details>
     <summary><strong>Set</summary>
-- [x] **R0X – **  
+- [] **R0X – **  
   Implementation: SHACL rule  
   Test: X, X, X
 </details>
 
 <details>
     <summary><strong>Offer</summary>
-- [x] **R0X – **  
+- [] **R0X – **  
   Implementation: SHACL rule  
   Test: X, X, X
 </details>
 
 <details>
     <summary><strong>Agreement</summary>
-- [x] **R0X – **  
+- [] **R0X – **  
   Implementation: SHACL rule  
   Test: X, X, X
 </details>
+
+## Consistency Requirements
+- [ ] **R0X – A permission is incompatible with a prohibition over the same subject, action, and target**
+
+- [ ] **R0X – An obligation is incompatible with a prohibition over the same subject, action, and target** 
