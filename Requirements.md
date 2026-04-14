@@ -18,10 +18,21 @@ This document defines the requirements that must be implemented in the ODRL vali
   Implementation: SHACL rule  
   Test: X
 
+- [ ] **R0X – Constraint leftOperand values must belong to the allowed ODRL leftOperand list**  
+  `odrl:absolutePosition`, `odrl:absoluteSpatialPosition`, `odrl:absoluteTemporalPosition`, `odrl:absoluteSize`, `odrl:count`, `odrl:dateTime`, `odrl:delayPeriod`, `odrl:deliveryChannel`, `odrl:elapsedTime`, `odrl:event`, `odrl:fileFormat`, `odrl:industry`, `odrl:language`, `odrl:media`, `odrl:meteredTime`, `odrl:payAmount`, `odrl:percentage`, `odrl:product`, `odrl:purpose`, `odrl:recipient`, `odrl:relativePosition`, `odrl:relativeSpatialPosition`, `odrl:relativeTemporalPosition`, `odrl:relativeSize`, `odrl:resolution`, `odrl:spatial`, `odrl:spatialCoordinates`, `odrl:systemDevice`, `odrl:timeInterval`, `odrl:unitOfCount`, `odrl:version`, `odrl:virtualLocation`, `foaf:age`  
+  **Implementation:** SHACL rule
+  **Test:** X
+
 - [ ] **R0X – Constraint operators must belong to the allowed ODRL operator list**   
   `odrl:eq`, `odrl:gt`, `odrl:gteq`, `odrl:lt`, `odrl:lteq`, `odrl:neq`, `odrl:isA`, `odrl:hasPart`, `odrl:isPartOf`, `odrl:isAllOf`, `odrl:isAnyOf`, `odrl:isNoneOf`  
   Implementation: SHACL rule
   Test: X
+
+- [ ] **R0X – LogicalConstraint must use only allowed logical operands and contain valid Constraint nodes**  
+  `odrl:and`, `odrl:or`, `odrl:xone`, `odrl:andSequence`. Each of these properties must contain a list of valid `Constraint` nodes.  
+  **Implementation:** SHACL rule
+  **Test:** X
+
 
 ### Rule Validation
 
