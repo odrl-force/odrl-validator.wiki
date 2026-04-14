@@ -6,6 +6,29 @@ This document defines the requirements that must be implemented in the ODRL vali
   Implementation: SHACL rule  
   Test: X, X, X
 
+### Rule Validation
+
+<details>
+    <summary><strong>Permission</summary>
+- [] **R0X – **  
+  Implementation: SHACL rule  
+  Test: X, X, X
+</details>
+
+<details>
+    <summary><strong>Duties</summary>
+- [] **R0X – **  
+  Implementation: SHACL rule  
+  Test: X, X, X
+</details>
+
+<details>
+    <summary><strong>Prohibitions</summary>
+- [] **R0X – **  
+  Implementation: SHACL rule  
+  Test: X, X, X
+</details>
+
 ### Asset Validation
 
 ### Party Validation
@@ -32,30 +55,6 @@ This document defines the requirements that must be implemented in the ODRL vali
   `odrl:and`, `odrl:or`, `odrl:xone`, `odrl:andSequence`. Each of these properties must contain a list of valid `Constraint` nodes.  
   **Implementation:** SHACL rule
   **Test:** X
-
-
-### Rule Validation
-
-<details>
-    <summary><strong>Set</summary>
-- [] **R0X – **  
-  Implementation: SHACL rule  
-  Test: X, X, X
-</details>
-
-<details>
-    <summary><strong>Offer</summary>
-- [] **R0X – **  
-  Implementation: SHACL rule  
-  Test: X, X, X
-</details>
-
-<details>
-    <summary><strong>Agreement</summary>
-- [] **R0X – **  
-  Implementation: SHACL rule  
-  Test: X, X, X
-</details>
 
 ## Consistency Requirements
 - [ ] **R0X – A permission is incompatible with a prohibition over the same subject, action, and target**
