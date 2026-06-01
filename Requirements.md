@@ -1,33 +1,92 @@
 This document defines the requirements that must be implemented in the ODRL validator.
+```mermaid
+---
+config:
+  theme: base
+---
+flowchart LR
+    Policies["Set of ODRL Policies"]
+
+    subgraph PreValidation["Pre-validation"]
+        SyntaxCheck["RDF/Turtle Parsing"]
+        PolicyCheck["Policy Detection\n(at least one odrl:Policy)"]
+
+        SyntaxCheck --> PolicyCheck
+    end
+
+    subgraph ODRLValidator["ODRL Validator"]
+        Atomization["Atomization"]
+        Validation["ODRL Validation\n(Syntactic & Semantic)"]
+        ConflictDetection["Conflict Detection"]
+
+        Atomization --> Validation
+        Validation --> ConflictDetection
+    end
+
+    Output["Output\n(Validation Results & Conflicts)"]
+
+    Policies --> PreValidation
+    PreValidation --> ODRLValidator
+    ODRLValidator --> Output
+```
 
 ## Policy Structure and Typing Requirements
 
+Abstract metamodel used to derive SHACL shapes:
+```
+Policy = uid? profile* inheritFrom* conflict? (permission | prohibition | obligation)+
+Set <: Policy
+Offer <: Policy with assigner required in rules
+Agreement <: Policy with assigner and assignee required in rules
+```
+
 - [x] **R01 – A policy must include at least one rule (permission, prohibition or duty)**  
-  Implementation: SHACL rule  
-  Test: X, X, X
+  Test valid: Sample001
+  Test invalid: Sample002
+- [x] **R02 – A policy must be identified by an IRI.**  
+  Test valid: Sample003
+  Test invalid: Sample004
+- [x] **R03 – An offer policy must include assigner in rules.**  
+  Test valid: 
+  Test invalid: Sample006
+- [x] **R04 – An agreement policy must include assigner and assignee in rules.**  
+  Test valid: Sample007, Sample008, Sample009, Sample010, Sample012, Sample013
+  Test invalid: Sample011, Sample014
 
 ### Rule Validation
 
-<details>
-    <summary><strong>Permission</summary>
-- [] **R0X – **  
-  Implementation: SHACL rule  
-  Test: X, X, X
-</details>
+Abstract metamodel used to derive SHACL shapes:
+```
+Rule ::= Rule(uid?, action, target?, assigner?, assignee?, constraint*)
 
-<details>
-    <summary><strong>Duties</summary>
-- [] **R0X – **  
-  Implementation: SHACL rule  
-  Test: X, X, X
-</details>
+Permission <: Rule
+  requires target
+  allows duty*
 
-<details>
-    <summary><strong>Prohibitions</summary>
-- [] **R0X – **  
-  Implementation: SHACL rule  
-  Test: X, X, X
-</details>
+Prohibition <: Rule
+  requires target
+  allows remedy*
+  forbids consequence
+
+Duty <: Rule
+  allows consequence*
+```
+
+- [x] **R05 – Every rule must have exactly one action.**  
+  Test valid: Sample007, 
+  Test invalid: Sample011,
+- [x] **R06 – No remedy can refer to a duty that includes a consequence duty.**  
+  Test valid: Sample007, 
+  Test invalid: Sample011,
+- [x] **R07 – .**  
+  Test valid: Sample007, 
+  Test invalid: Sample011,
+- [x] **R08 – .**  
+  Test valid: Sample007, 
+  Test invalid: Sample011,
+- [x] **R09 – .**  
+  Test valid: Sample007, 
+  Test invalid: Sample011,
 
 ### Asset Validation
 
