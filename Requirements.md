@@ -34,7 +34,7 @@ flowchart LR
 
 Abstract metamodel used to derive SHACL shapes:
 ```
-Policy = uid? profile* inheritFrom* conflict? (permission | prohibition | obligation)+
+Policy = Policy(uid?, profile*, inheritFrom*, conflict?, (permission | prohibition | obligation)+)
 Set <: Policy
 Offer <: Policy with assigner required in rules
 Agreement <: Policy with assigner and assignee required in rules
@@ -47,11 +47,11 @@ Agreement <: Policy with assigner and assignee required in rules
   Test valid: Sample003
   Test invalid: Sample004
 - [x] **R03 – An offer policy must include assigner in rules.**  
-  Test valid: 
+  Test valid: Sample017, Sample018
   Test invalid: Sample006
 - [x] **R04 – An agreement policy must include assigner and assignee in rules.**  
   Test valid: Sample007, Sample008, Sample009, Sample010, Sample012, Sample013
-  Test invalid: Sample011, Sample014
+  Test invalid: Sample011, Sample014, Sample019
 
 ### Rule Validation
 
@@ -71,30 +71,36 @@ Prohibition <: Rule
 Duty <: Rule
   allows consequence*
 ```
-
 - [x] **R05 – Every rule must have exactly one action.**  
-  Test valid: Sample007, 
-  Test invalid: Sample011,
-- [x] **R06 – No remedy can refer to a duty that includes a consequence duty.**  
-  Test valid: Sample007, 
-  Test invalid: Sample011,
-- [x] **R07 – .**  
-  Test valid: Sample007, 
-  Test invalid: Sample011,
-- [x] **R08 – .**  
-  Test valid: Sample007, 
-  Test invalid: Sample011,
-- [x] **R09 – .**  
-  Test valid: Sample007, 
-  Test invalid: Sample011,
+  Test valid: Sample016, Sample020, Sample021, Sample022, Sample023
+  Test invalid: 
+- [x] **R06 – Every Permission must have exactly one asset.**  
+  Test valid: Sample020, Sample021, Sample032, Sample033, Sample034
+  Test invalid: Sample031
+- [x] **R07 – Every Prohibition must have exactly one asset.**  
+  Test valid: Sample021, Sample033, Sample036
+  Test invalid:
+- [x] **R08 – No remedy can refer to a duty that includes a consequence duty.** 
+  Test valid:  
+  Test invalid: Sample073
 
 ### Asset Validation
 
+- [x] **R07 – Every AssetCollection with a refinement must have a odrl:source.**  
+  Test valid: Sample007, 
+  Test invalid: Sample011,
+
 ### Party Validation
+
+- [x] **R08 – Every PartyCollection with a refinement must have a odrl:source.**  
+  Test valid: Sample007, 
+  Test invalid: Sample011,
 
 ### Action Validation
 
 ### Constraints Validation
+
+Every constraint must have exactly one right operand
 
 - [ ] **R0X – A constraint must include** `leftOperand`, `operator` and, `rightOperand` or `rightOperandReference`  
   Implementation: SHACL rule  
