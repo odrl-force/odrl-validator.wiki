@@ -30,6 +30,91 @@ flowchart LR
     ODRLValidator --> Output
 ```
 
+## Policy Structure and Typing Requirements
+The extraction of these requirements is based on the [ODRL 2.2 information model](https://www.w3.org/TR/odrl-model/) and the [wiki page listing the validation operations](https://www.w3.org/2016/poe/wiki/Validation).](https://www.w3.org/2016/poe/wiki/Validation)
+
+### Meta-validation
+- R01 – A valid document must contain at least one Policy - Violation - [Wiki V1](https://www.w3.org/2016/poe/wiki/Validation#V1._A_valid_document_must_contain_at_least_one_Policy)
+
+### Policy
+- R02 – A policy must include at least one rule (permission, prohibition or obligation) - Violation - [Wiki V2](https://www.w3.org/2016/poe/wiki/Validation#V2._Every_policy_must_have_at_least_one_rule)
+- R03 – A policy must be identified by an IRI - Violation - [Wiki V3](https://www.w3.org/2016/poe/wiki/Validation#V3._Every_policy_must_be_identified_by_a_URI)
+- R04 – A policy uid must be an IRI and appear at most once - Violation - **New**
+- R05 – A policy profile must be an IRI - Violation - **New**
+- R06 – A policy inheritFrom must reference an existing odrl:Policy - Violation - **New**
+- R07 – A policy conflict strategy must appear at most once and be an IRI - Violation - [Wiki V23](https://www.w3.org/2016/poe/wiki/Validation#V23._Every_policy_most_have_at_most_one_conflict_strategy)
+- R08 – A policy conflict strategy must be a known ODRL value or a profile must be declared - Violation - Wiki V11
+- R09 – Every rule in an Offer must have exactly one assigner - Violation - Wiki V4
+- R10 – Every rule in an Agreement must have exactly one assigner and one assignee - Violation - Wiki V5 + V6
+
+### Rule
+- R11 – Every rule must have exactly one action - Violation - **New**
+- R12 – An action must be an IRI, a known value, or a blank node with rdf:value and refinement - Violation - **New**
+- R13 – An action should belong to the ODRL vocabulary or be typed as odrl:Action - Warning - **New**
+- R14 – A rule may have at most one target - Violation - **New**
+- R15 – A target must be an IRI, an Asset or an AssetCollection - Violation - **New**
+- R16 – A target should be typed as odrl:Asset or odrl:AssetCollection - Warning - **New**
+- R17 – A rule may have at most one assignee - Violation - **New**
+- R18 – An assignee must conform to the Party or PartyCollection shape - Violation - **New**
+- R19 – An assignee should be typed as odrl:Party or odrl:PartyCollection - Warning - **New**
+- R20 – A rule may have at most one assigner - Violation - **New**
+- R21 – An assigner must conform to the Party or PartyCollection shape - Violation - **New**
+- R22 – An assigner should be typed as odrl:Party or odrl:PartyCollection - Warning - **New**
+- R23 – Each constraint in a rule must be a valid Constraint or LogicalConstraint - Violation - **New**
+- R24 – Constraint terms should belong to the ODRL vocabulary or be correctly typed - Warning - **New**
+- R25 – A permission must have exactly one target - Violation - Wiki V7 (partial)
+- R26 – Each duty of a permission must conform to the Duty shape - Violation - **New**
+- R27 – A prohibition must have exactly one target - Violation - Wiki V7 (partial)
+- R28 – Each remedy of a prohibition must conform to the Duty shape - Violation - **New**
+- R29 – A remedy must not have a consequence - Violation - Wiki V8
+- R30 – Each consequence of a duty must conform to the Duty shape - Violation - **New**
+- R31 – A collection with odrl:refinement must have an odrl:source or rdf:value - Violation - Wiki V9 + V10
+- R32 – An action outside the ODRL vocabulary requires a declared odrl:profile - Violation - Wiki V12
+- R33 – A constraint term outside the ODRL vocabulary requires a declared odrl:profile - Violation - Wiki V13 + V14
+- R34 – An action refinement must have exactly one rdf:value - Violation - **New**
+- R35 – odrl:includedIn must be odrl:use or odrl:transfer and appear at most once - Violation - **New**
+
+### Constraint
+- R36 – A constraint must have exactly one leftOperand - Violation - Wiki V17
+- R37 – A constraint must have exactly one operator - Violation - Wiki V18
+- R38 – A constraint must have either rightOperand or rightOperandReference, but not both and not neither - Violation - Wiki V16
+- R39 – The rightOperand must be a literal, IRI, odrl:RightOperand instance, or a list of these - Violation - **New**
+- R40 – The rightOperandReference must be an IRI or a list of IRIs - Violation - Wiki V20
+- R41 – The leftOperand should belong to the ODRL vocabulary or be typed as odrl:LeftOperand - Warning - **New**
+- R42 – The operator should be a standard ODRL operator - Warning - **New**
+- R43 – A LogicalConstraint must contain exactly one of: odrl:and, odrl:or, odrl:xone, odrl:andSequence - Violation - Wiki V15
+- R44 – Each element of a LogicalConstraint must be a valid Constraint - Violation - Wiki V19
+
+### Constraint operator compatibility
+- R45 – odrl:absolutePosition is only compatible with eq, gt, gteq, lt, lteq, neq - Warning - **New**
+- R46 – odrl:absoluteSpatialPosition is only compatible with comparison operators - Warning - **New**
+- R47 – odrl:absoluteTemporalPosition is only compatible with comparison operators - Warning - **New**
+- R48 – odrl:absoluteSize is only compatible with comparison operators - Warning - **New**
+- R49 – odrl:count is only compatible with comparison operators - Warning - **New**
+- R50 – The rightOperand for odrl:count must be an xsd:integer - Warning - **New**
+- R51 – odrl:dateTime is only compatible with comparison operators - Warning - **New**
+- R52 – The rightOperand for odrl:dateTime must be xsd:date or xsd:dateTime - Warning - **New**
+
+**more requirements need to be included**
+
+### Party
+- R53 – A party may have at most one uid, and it must be an IRI - Violation - **New**
+- R54 – A party partOf must point to a PartyCollection - Violation - **New**
+- R55 – A PartyCollection may have at most one source, and it must be an IRI - Violation - **New**
+- R56 – Each refinement of a PartyCollection must be a Constraint or LogicalConstraint - Violation - **New**
+
+### Asset
+- R57 – An asset may have at most one uid, and it must be an IRI - Violation - **New**
+- R58 – An asset partOf must point to an AssetCollection - Violation - **New**
+- R59 – hasPolicy must point to a Policy IRI - Violation - **New**
+- R60 – An AssetCollection may have at most one source, and it must be an IRI - Violation - **New**
+- R61 – Each refinement of an AssetCollection must be a Constraint or LogicalConstraint - Violation - **New**
+
+### Deontic conflicts
+- R62 – A duty and a prohibition with the same assignee, target and action constitute a conflict - Conflict - **New**
+- R63 – A permission and a prohibition with the same assignee, target and action constitute a conflict - Conflict - **New**
+
+
 ## Cardinality ODRL model for atomic policies
 
 
@@ -81,177 +166,3 @@ flowchart LR
 | Duty | `assigner` | 0..1 | Party | MAY |
 | Duty | `assignee` | 0..1 | Party | MAY |
 | Duty | `consequence` | 0..n | Duty | MAY (only if referenced by `duty` / `obligation`) |
-
-
-## Policy Structure and Typing Requirements
-
-Abstract metamodel used to derive SHACL shapes:
-```
-Policy = Policy(uid?, profile*, inheritFrom*, conflict?, (permission | prohibition | obligation)+)
-Set <: Policy
-Offer <: Policy with assigner required in rules
-Agreement <: Policy with assigner and assignee required in rules
-```
-
-- [x] **R01 – A policy must include at least one rule (permission, prohibition or duty)**  
-
-  Test valid: Sample001
-
-  Test invalid: Sample002
-
-- [x] **R02 – A policy must be identified by an IRI.**  
-
-  Test valid: Sample003
-
-  Test invalid: Sample004
-
-- [x] **R03 – Every policy most have at most one conflict strategy.**  
-
-  Test valid: Sample0
-
-  Test invalid: Sample0
-
-- [x] **R04 – An offer policy must include assigner in rules.**  
-
-  Test valid: Sample017, Sample018
-
-  Test invalid: Sample006
-
-- [x] **R05 – An agreement policy must include assigner and assignee in rules.** 
- 
-  Test valid: Sample007, Sample008, Sample009, Sample010, Sample012, Sample013
-
-  Test invalid: Sample011, Sample014, Sample019
-
-- [x] **R06 –  (WARNING TYPED) ODRL Core conflict strategies can be used odrl:perm odrl:prohibit odrl:invalid.**  
-
-  Test valid: Sample0
-
-  Test invalid: Sample0
-
-### Rule Validation
-
-Abstract metamodel used to derive SHACL shapes:
-```
-Rule ::= Rule(uid?, action, target?, assigner?, assignee?, constraint*)
-
-Permission <: Rule
-  requires target
-  allows duty*
-
-Prohibition <: Rule
-  requires target
-  allows remedy*
-  forbids consequence
-
-Duty <: Rule
-  allows consequence*
-```
-- [x] **R07 – Every rule must have exactly one action.**  
-
-  Test valid: Sample016, Sample020, Sample021, Sample022, Sample023
-
-  Test invalid: 
-
-- [x] **R08 – Every Permission must have exactly one asset.**  
-
-  Test valid: Sample020, Sample021, Sample032, Sample033, Sample034
-
-  Test invalid: Sample031
-
-- [x] **R09 – Every Prohibition must have exactly one asset.**  
-
-  Test valid: Sample021, Sample033, Sample036
-
-  Test invalid:
-
-- [x] **R10 – No remedy can refer to a duty that includes a consequence duty.** 
-
-  Test valid:  
-
-  Test invalid: Sample073
-
-### Constraints Validation
-
-```
-
-```
-
-- [x] **R11 – Every constraint must have exactly one leftOperand.** 
-
-  Test valid:  
-
-  Test invalid: 
-
-- [x] **R12 – Every constraint must have exactly one operator.** 
-
-  Test valid:  
-
-  Test invalid: 
-
-- [x] **R13 – Every constraint must have exactly one rightOperand or rightOperandReference.** 
-
-  Test valid:  
-
-  Test invalid: 
-
-- [x] **R14 – The values of the property rightOperandReference must be URIs.** 
-
-  Test valid:  
-
-  Test invalid: 
-
-- [x] **R15 – Every value of the property odrl:datatype must be of type rdfs:Datatype.**
- 
-  Test valid:  
-
-  Test invalid: 
-
-- [x] **R16 – The values of every logical constraint must be constraints.** 
-
-  Test valid:  
-
-  Test invalid: 
-
-- [ ] **R17 – (WARNING TYPED) ODRL operators can be used.**   
-  `odrl:eq`, `odrl:gt`, `odrl:gteq`, `odrl:lt`, `odrl:lteq`, `odrl:neq`, `odrl:isA`, `odrl:hasPart`, `odrl:isPartOf`, `odrl:isAllOf`, `odrl:isAnyOf`, `odrl:isNoneOf`.
-
-  Test valid:  
-
-  Test invalid: 
-
-- [ ] **R18 – (WARNING TYPED) ODRL logical constraints can be used logical operands.**  
-  `odrl:and`, `odrl:or`, `odrl:xone`, `odrl:andSequence`. Each of these properties must contain a list of valid `Constraint` nodes. 
- 
-   Test valid: 
-
-   Test invalid: 
-
-### Party Validation
-
-- [x] **R19 – Every PartyCollection with a refinement must have a odrl:source.**  
-
-  Test valid: Sample007, 
-
-  Test invalid: Sample011,
-
-### Action Validation
-
-- [x] **R20 –  (WARNING TYPED) ODRL actions can be used.**  
-
-  Test valid: Sample0
-
-  Test invalid: Sample0
-
-### Asset Validation
-
-- [x] **R21 – Every AssetCollection with a refinement must have a odrl:source.**  
-
-  Test valid: Sample007, 
-
-  Test invalid: Sample011,
-
-## Consistency Requirements
-- [ ] **R22 – A permission is incompatible with a prohibition over the same subject, action, and target**
-
-- [ ] **R23 – An obligation is incompatible with a prohibition over the same subject, action, and target** 
