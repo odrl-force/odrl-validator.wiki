@@ -43,9 +43,9 @@ The extraction of these requirements is based on the [ODRL 2.2 information model
 - R05 – A policy profile must be an IRI - Violation - **New**
 - R06 – A policy inheritFrom must reference an existing odrl:Policy - Violation - **New**
 - R07 – A policy conflict strategy must appear at most once and be an IRI - Violation - [Wiki V23](https://www.w3.org/2016/poe/wiki/Validation#V23._Every_policy_most_have_at_most_one_conflict_strategy)
-- R08 – A policy conflict strategy must be a known ODRL value or a profile must be declared - Violation - Wiki V11
-- R09 – Every rule in an Offer must have exactly one assigner - Violation - Wiki V4
-- R10 – Every rule in an Agreement must have exactly one assigner and one assignee - Violation - Wiki V5 + V6
+- R08 – A policy conflict strategy must be a known ODRL value or a profile must be declared - Violation - [Wiki V11](https://www.w3.org/2016/poe/wiki/Validation#V11._In_absence_of_profile.2C_only_ODRL_Core_conflict_strategies_can_be_used)
+- R09 – Every rule in an Offer must have exactly one assigner - Violation - [Wiki V4](https://www.w3.org/2016/poe/wiki/Validation#V4._Every_rule_in_an_offer_must_have_exactly_one_assigner)
+- R10 – Every rule in an Agreement must have exactly one assigner and one assignee - Violation - [Wiki V5](https://www.w3.org/2016/poe/wiki/Validation#V5._Every_rule_in_an_agreement_must_have_exactly_one_assigner) + [Wiki V6](https://www.w3.org/2016/poe/wiki/Validation#V6._Every_rule_in_an_agreement_must_have_exactly_one_assignee)
 
 ### Rule
 - R11 – Every rule must have exactly one action - Violation - **New**
@@ -62,28 +62,28 @@ The extraction of these requirements is based on the [ODRL 2.2 information model
 - R22 – An assigner should be typed as odrl:Party or odrl:PartyCollection - Warning - **New**
 - R23 – Each constraint in a rule must be a valid Constraint or LogicalConstraint - Violation - **New**
 - R24 – Constraint terms should belong to the ODRL vocabulary or be correctly typed - Warning - **New**
-- R25 – A permission must have exactly one target - Violation - Wiki V7 (partial)
+- R25 – A permission must have exactly one target - Violation - [Wiki V7](https://www.w3.org/2016/poe/wiki/Validation#V7._Every_rule_must_have_exactly_one_target)
 - R26 – Each duty of a permission must conform to the Duty shape - Violation - **New**
-- R27 – A prohibition must have exactly one target - Violation - Wiki V7 (partial)
+- R27 – A prohibition must have exactly one target - Violation - [Wiki V7](https://www.w3.org/2016/poe/wiki/Validation#V7._Every_rule_must_have_exactly_one_target)
 - R28 – Each remedy of a prohibition must conform to the Duty shape - Violation - **New**
-- R29 – A remedy must not have a consequence - Violation - Wiki V8
+- R29 – A remedy must not have a consequence - Violation - [Wiki V8](https://www.w3.org/2016/poe/wiki/Validation#V8._No_remedy_can_refer_to_a_duty_that_includes_a_consequence_duty)
 - R30 – Each consequence of a duty must conform to the Duty shape - Violation - **New**
-- R31 – A collection with odrl:refinement must have an odrl:source or rdf:value - Violation - Wiki V9 + V10
-- R32 – An action outside the ODRL vocabulary requires a declared odrl:profile - Violation - Wiki V12
-- R33 – A constraint term outside the ODRL vocabulary requires a declared odrl:profile - Violation - Wiki V13 + V14
+- R31 – A collection with odrl:refinement must have an odrl:source or rdf:value - Violation - [Wiki V9](https://www.w3.org/2016/poe/wiki/Validation#V9._Every_AssetCollection_with_a_refinement_must_have_a_source) + [Wiki V10](https://www.w3.org/2016/poe/wiki/Validation#V10._Every_PartyCollection_with_a_refinement_must_have_a_odrl:source)
+- R32 – An action outside the ODRL vocabulary requires a declared odrl:profile - Violation - [Wiki V12](https://www.w3.org/2016/poe/wiki/Validation#V12._In_absence_of_profile.2C_only_ODRL_actions_can_be_used)
+- R33 – A constraint term outside the ODRL vocabulary requires a declared odrl:profile - Violation - [Wiki V13](https://www.w3.org/2016/poe/wiki/Validation#V13._In_absence_of_profile.2C_only_ODRL_left_operands_can_be_used) + [Wiki V14](https://www.w3.org/2016/poe/wiki/Validation#V14._In_absence_of_profile.2C_only_ODRL_operators_can_be_used)
 - R34 – An action refinement must have exactly one rdf:value - Violation - **New**
 - R35 – odrl:includedIn must be odrl:use or odrl:transfer and appear at most once - Violation - **New**
 
 ### Constraint
-- R36 – A constraint must have exactly one leftOperand - Violation - Wiki V17
-- R37 – A constraint must have exactly one operator - Violation - Wiki V18
-- R38 – A constraint must have either rightOperand or rightOperandReference, but not both and not neither - Violation - Wiki V16
+- R36 – A constraint must have exactly one leftOperand - Violation - [Wiki V17](https://www.w3.org/2016/poe/wiki/Validation#V17._Every_constraint_must_have_exactly_one_left_operand)
+- R37 – A constraint must have exactly one operator - Violation - [Wiki V18](https://www.w3.org/2016/poe/wiki/Validation#V18._Every_constraint_must_have_exactly_one_operator)
+- R38 – A constraint must have either rightOperand or rightOperandReference, but not both and not neither - Violation - [Wiki V16](https://www.w3.org/2016/poe/wiki/Validation#V16._Every_constraint_must_have_exactly_one_right_operand)
 - R39 – The rightOperand must be a literal, IRI, odrl:RightOperand instance, or a list of these - Violation - **New**
-- R40 – The rightOperandReference must be an IRI or a list of IRIs - Violation - Wiki V20
+- R40 – The rightOperandReference must be an IRI or a list of IRIs - Violation - [Wiki V20](https://www.w3.org/2016/poe/wiki/Validation#V20._The_values_of_the_property_rightOperandReference_must_be_URIs)
 - R41 – The leftOperand should belong to the ODRL vocabulary or be typed as odrl:LeftOperand - Warning - **New**
 - R42 – The operator should be a standard ODRL operator - Warning - **New**
-- R43 – A LogicalConstraint must contain exactly one of: odrl:and, odrl:or, odrl:xone, odrl:andSequence - Violation - Wiki V15
-- R44 – Each element of a LogicalConstraint must be a valid Constraint - Violation - Wiki V19
+- R43 – A LogicalConstraint must contain exactly one of: odrl:and, odrl:or, odrl:xone, odrl:andSequence - Violation - [Wiki V15](https://www.w3.org/2016/poe/wiki/Validation#V15._In_absence_of_profile.2C_only_ODRL_logical_constraints_can_be_used)
+- R44 – Each element of a LogicalConstraint must be a valid Constraint - Violation - [Wiki V19](https://www.w3.org/2016/poe/wiki/Validation#V19._The_values_of_every_logical_constraint_must_be_constraints)
 
 ### Constraint operator compatibility
 - R45 – odrl:absolutePosition is only compatible with eq, gt, gteq, lt, lteq, neq - Warning - **New**
