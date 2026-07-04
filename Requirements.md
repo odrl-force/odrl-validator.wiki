@@ -1,34 +1,4 @@
 This document defines the requirements that must be implemented in the ODRL validator.
-```mermaid
----
-config:
-  theme: base
----
-flowchart LR
-    Policies["Set of ODRL Policies"]
-
-    subgraph PreValidation["Pre-validation"]
-        SyntaxCheck["RDF/Turtle Parsing"]
-        PolicyCheck["Policy Detection\n(at least one odrl:Policy)"]
-
-        SyntaxCheck --> PolicyCheck
-    end
-
-    subgraph ODRLValidator["ODRL Validator"]
-        Atomization["Atomization"]
-        Validation["ODRL Validation\n(Syntactic & Semantic)"]
-        ConflictDetection["Conflict Detection"]
-
-        Atomization --> Validation
-        Validation --> ConflictDetection
-    end
-
-    Output["Output\n(Validation Results & Conflicts)"]
-
-    Policies --> PreValidation
-    PreValidation --> ODRLValidator
-    ODRLValidator --> Output
-```
 
 ## Policy Structure and Typing Requirements
 The extraction of these requirements is based on the [ODRL 2.2 information model](https://www.w3.org/TR/odrl-model/) and the [wiki page listing the validation operations](https://www.w3.org/2016/poe/wiki/Validation).](https://www.w3.org/2016/poe/wiki/Validation)
