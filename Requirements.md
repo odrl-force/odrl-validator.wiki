@@ -70,14 +70,14 @@ The extraction of these requirements is based on the [ODRL 2.2 information model
 ### Party
 - R53 – A party may have at most one uid, and it must be an IRI - Violation - **New**
 - R54 – A party partOf must point to a PartyCollection - Violation - **New**
-- R55 – A PartyCollection may have at most one source, and it must be an IRI - Violation - **New**
+- R55 – A PartyCollection may have at most one source, and it must be an IRI - Violation - [Wiki V10](https://www.w3.org/2016/poe/wiki/Validation#V10._Every_PartyCollection_with_a_refinement_must_have_a_odrl:source)
 - R56 – Each refinement of a PartyCollection must be a Constraint or LogicalConstraint - Violation - **New**
 
 ### Asset
 - R57 – An asset may have at most one uid, and it must be an IRI - Violation - **New**
 - R58 – An asset partOf must point to an AssetCollection - Violation - **New**
 - R59 – hasPolicy must point to a Policy IRI - Violation - **New**
-- R60 – An AssetCollection may have at most one source, and it must be an IRI - Violation - **New**
+- R60 – An AssetCollection may have at most one source, and it must be an IRI - Violation - [Wiki V9](https://www.w3.org/2016/poe/wiki/Validation#V9._Every_AssetCollection_with_a_refinement_must_have_a_source)
 - R61 – Each refinement of an AssetCollection must be a Constraint or LogicalConstraint - Violation - **New**
 
 ### Deontic conflicts 
