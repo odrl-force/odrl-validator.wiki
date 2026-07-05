@@ -76,14 +76,13 @@ The extraction of these requirements is based on the [ODRL 2.2 information model
 ### Asset
 - R57 – An asset may have at most one uid, and it must be an IRI - Violation - **New**
 - R58 – An asset partOf must point to an AssetCollection - Violation - **New**
-- R59 – hasPolicy must point to a Policy IRI - Violation - **New**
-- R60 – An AssetCollection may have at most one source, and it must be an IRI - Violation - [Wiki V9](https://www.w3.org/2016/poe/wiki/Validation#V9._Every_AssetCollection_with_a_refinement_must_have_a_source)
-- R61 – Each refinement of an AssetCollection must be a Constraint or LogicalConstraint - Violation - **New**
+- R59 – An AssetCollection may have at most one source, and it must be an IRI - Violation - [Wiki V9](https://www.w3.org/2016/poe/wiki/Validation#V9._Every_AssetCollection_with_a_refinement_must_have_a_source)
+- R60 – Each refinement of an AssetCollection must be a Constraint or LogicalConstraint - Violation - **New**
 
 ### Deontic conflicts 
-- R62 – A duty and a prohibition with the same assignee, target and action constitute a conflict - Conflict - **New**
-- R63 – A permission and a prohibition with the same assignee, target and action constitute a conflict - Conflict - **New**
-- R64 - Two constraints in the same rule with the same left operand and the \texttt{eq} operator must not have different right operands, as the rule could never be satisfied - Conflict - **New**
+- R61 – A duty and a prohibition with the same assignee, target and action constitute a conflict - Conflict - **New**
+- R62 – A permission and a prohibition with the same assignee, target and action constitute a conflict - Conflict - **New**
+- R63 - Two constraints in the same rule with the same left operand and the \texttt{eq} operator must not have different right operands, as the rule could never be satisfied - Conflict - **New**
 
 
 ## Cardinality ODRL model for atomic policies
