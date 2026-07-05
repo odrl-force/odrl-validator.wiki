@@ -1,7 +1,7 @@
 This document defines the requirements that must be implemented in the ODRL validator.
 
 ## Policy Structure and Typing Requirements
-The extraction of these requirements is based on the [ODRL 2.2 information model](https://www.w3.org/TR/odrl-model/) and the [wiki page listing the validation operations](https://www.w3.org/2016/poe/wiki/Validation).](https://www.w3.org/2016/poe/wiki/Validation)
+The extraction of these requirements is based on the [ODRL 2.2 information model](https://www.w3.org/TR/odrl-model/) and the [wiki page listing the validation operations](https://www.w3.org/2016/poe/wiki/Validation)
 
 ### Meta-validation
 - R01 – A valid document must contain at least one Policy - Violation - [Wiki V1](https://www.w3.org/2016/poe/wiki/Validation#V1._A_valid_document_must_contain_at_least_one_Policy)
@@ -19,10 +19,10 @@ The extraction of these requirements is based on the [ODRL 2.2 information model
 
 ### Rule
 - R11 – Every rule must have exactly one action - Violation - **New**
-- R12 – An action must be an IRI, a known value, or a blank node with rdf:value and refinement - Violation - **New**
+- R12 – An action must be a known value, or a blank node with rdf:value and refinement - Violation - **New**
 - R13 – An action should belong to the ODRL vocabulary or be typed as odrl:Action - Warning - **New**
 - R14 – A rule may have at most one target - Violation - **New**
-- R15 – A target must be an IRI, an Asset or an AssetCollection - Violation - **New**
+- R15 – A target must be an Asset or an AssetCollection - Violation - **New**
 - R16 – A target should be typed as odrl:Asset or odrl:AssetCollection - Warning - **New**
 - R17 – A rule may have at most one assignee - Violation - **New**
 - R18 – An assignee must conform to the Party or PartyCollection shape - Violation - **New**
