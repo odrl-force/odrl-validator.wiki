@@ -3,7 +3,7 @@ This document defines the requirements that must be implemented in the ODRL vali
 ## Policy Structure and Typing Requirements
 The extraction of these requirements is based on the [ODRL 2.2 information model](https://www.w3.org/TR/odrl-model/) and the [wiki page listing the validation operations](https://www.w3.org/2016/poe/wiki/Validation)
 
-### Meta-validation
+### Pre-validation
 - R01: A valid document must contain at least one Policy - Violation - [Wiki V1](https://www.w3.org/2016/poe/wiki/Validation#V1._A_valid_document_must_contain_at_least_one_Policy)
 
 ### Policy
