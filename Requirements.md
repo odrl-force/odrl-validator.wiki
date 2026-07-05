@@ -80,9 +80,10 @@ The extraction of these requirements is based on the [ODRL 2.2 information model
 - R60 – An AssetCollection may have at most one source, and it must be an IRI - Violation - **New**
 - R61 – Each refinement of an AssetCollection must be a Constraint or LogicalConstraint - Violation - **New**
 
-### Deontic conflicts
+### Deontic conflicts 
 - R62 – A duty and a prohibition with the same assignee, target and action constitute a conflict - Conflict - **New**
 - R63 – A permission and a prohibition with the same assignee, target and action constitute a conflict - Conflict - **New**
+- R64 - Two constraints in the same rule with the same left operand and the \texttt{eq} operator must not have different right operands, as the rule could never be satisfied - Conflict - **New**
 
 
 ## Cardinality ODRL model for atomic policies
