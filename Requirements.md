@@ -55,7 +55,7 @@ The extraction of these requirements is based on the [ODRL 2.2 information model
 - R43 – A LogicalConstraint must contain exactly one of: odrl:and, odrl:or, odrl:xone, odrl:andSequence - Violation - [Wiki V15](https://www.w3.org/2016/poe/wiki/Validation#V15._In_absence_of_profile.2C_only_ODRL_logical_constraints_can_be_used)
 - R44 – Each element of a LogicalConstraint must be a valid Constraint - Violation - [Wiki V19](https://www.w3.org/2016/poe/wiki/Validation#V19._The_values_of_every_logical_constraint_must_be_constraints)
 
-### Constraint operator compatibility
+### Constraint operator compatibility (**IN PROGRESS**)
 - R45 – odrl:absolutePosition is only compatible with eq, gt, gteq, lt, lteq, neq - Warning - **New**
 - R46 – odrl:absoluteSpatialPosition is only compatible with comparison operators - Warning - **New**
 - R47 – odrl:absoluteTemporalPosition is only compatible with comparison operators - Warning - **New**
@@ -65,7 +65,7 @@ The extraction of these requirements is based on the [ODRL 2.2 information model
 - R51 – odrl:dateTime is only compatible with comparison operators - Warning - **New**
 - R52 – The rightOperand for odrl:dateTime must be xsd:date or xsd:dateTime - Warning - **New**
 
-**more requirements need to be included**
+**more requirements need to be included ([compatibility](https://docs.google.com/spreadsheets/d/1DTzZ7HJ0AdfZAZlDA73XC3kHF6jSCQxUuJO_-gCRC_Q/edit?usp=drive_link))**
 
 ### Party
 - R53 – A party may have at most one uid, and it must be an IRI - Violation - **New**
