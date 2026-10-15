@@ -55,7 +55,7 @@ The extraction of these requirements is based on the [ODRL 2.2 information model
 - R43: A LogicalConstraint must contain exactly one of: odrl:and, odrl:or, odrl:xone, odrl:andSequence - Violation - [Wiki V15](https://www.w3.org/2016/poe/wiki/Validation#V15._In_absence_of_profile.2C_only_ODRL_logical_constraints_can_be_used)
 - R44: Each element of a LogicalConstraint must be a valid Constraint - Violation - [Wiki V19](https://www.w3.org/2016/poe/wiki/Validation#V19._The_values_of_every_logical_constraint_must_be_constraints)
 
-### Constraint operator compatibility (**IN PROGRESS**)
+### Constraint operator compatibility
 - R45: odrl:absolutePosition is only compatible with eq, gt, gteq, lt, lteq, neq - Warning - **New**
 - R46: odrl:absoluteSpatialPosition is only compatible with comparison operators - Warning - **New**
 - R47: odrl:absoluteTemporalPosition is only compatible with comparison operators - Warning - **New**
@@ -63,13 +63,13 @@ The extraction of these requirements is based on the [ODRL 2.2 information model
 - R49: odrl:count is only compatible with comparison operators - Warning - **New**
 - R50: The rightOperand for odrl:count must be an xsd:integer - Warning - **New**
 - R51: odrl:dateTime is only compatible with comparison operators - Warning - **New**
-- R52: The rightOperand for odrl:dateTime must be xsd:date or xsd:dateTime - Warning - **New**
+- R52: The rightOperand for odrl:dateTime must be xsd:date or xsd:dateTime - Violation - **New**
 - R53: odrl:delayPeriod is only compatible with eq, gt, gteq - Warning - **New**
-- R54: The rightOperand for odrl:delayPeriod must be an xsd:duration - Warning - **New**
+- R54: The rightOperand for odrl:delayPeriod must be an xsd:duration - Violation - **New**
 - R55: odrl:deliveryChannel is only compatible with eq, neq, isAllOf, isAnyOf, isNoneOf - Warning - **New**
 - R56: The rightOperand for odrl:deliveryChannel must be an IRI, a string, or a list of these - Warning - **New**
 - R57: odrl:elapsedTime is only compatible with eq, lt, lteq, neq - Warning - **New**
-- R58: The rightOperand for odrl:elapsedTime must be an xsd:duration - Warning - **New**
+- R58: The rightOperand for odrl:elapsedTime must be an xsd:duration - Violation - **New**
 - R59: odrl:event is only compatible with comparison operators - Warning - **New**
 - R60: The rightOperand for odrl:event must be an IRI or a string - Warning - **New**
 - R61: odrl:fileFormat is only compatible with eq, neq, isA, isAnyOf, isNoneOf - Warning - **New**
@@ -81,11 +81,11 @@ The extraction of these requirements is based on the [ODRL 2.2 information model
 - R67: odrl:media is only compatible with eq, neq, isAnyOf, isNoneOf - Warning - **New**
 - R68: The rightOperand for odrl:media must be a string - Warning - **New**
 - R69: odrl:meteredTime is only compatible with eq, lt, lteq - Warning - **New**
-- R70: The rightOperand for odrl:meteredTime must be an xsd:duration - Warning - **New**
+- R70: The rightOperand for odrl:meteredTime must be an xsd:duration - Violation - **New**
 - R71: odrl:payAmount is only compatible with comparison operators - Warning - **New**
-- R72: The rightOperand for odrl:payAmount must be an xsd:decimal - Warning - **New**
+- R72: The rightOperand for odrl:payAmount must be an xsd:decimal - Violation - **New**
 - R73: odrl:percentage is only compatible with comparison operators - Warning - **New**
-- R74: The rightOperand for odrl:percentage must be an xsd:decimal between 0 and 100 - Warning - **New**
+- R74: The rightOperand for odrl:percentage must be an xsd:decimal between 0 and 100 - Violation - **New**
 - R75: odrl:product is only compatible with eq, neq, isA, isAnyOf, isNoneOf - Warning - **New**
 - R76: The rightOperand for odrl:product must be an IRI or a string - Warning - **New**
 - R77: odrl:purpose is only compatible with eq, neq, isA, isAnyOf, isNoneOf - Warning - **New**
@@ -98,12 +98,12 @@ The extraction of these requirements is based on the [ODRL 2.2 information model
 - R84: odrl:relativeSize is only compatible with comparison operators - Warning - **New**
 - R85: odrl:resolution is only compatible with comparison operators - Warning - **New**
 - R86: odrl:spatial is only compatible with eq, neq, isAnyOf, isNoneOf - Warning - **New**
-- R87: The rightOperand for odrl:spatial must be an IRI - Warning - **New**
+- R87: The rightOperand for odrl:spatial must be an IRI - Violation - **New**
 - R88: odrl:spatialCoordinates is only compatible with eq, neq - Warning - **New**
 - R89: odrl:systemDevice is only compatible with eq, neq, isAnyOf, isNoneOf - Warning - **New**
 - R90: The rightOperand for odrl:systemDevice must be an IRI or a string - Warning - **New**
 - R91: odrl:timeInterval is only compatible with eq - Warning - **New**
-- R92: The rightOperand for odrl:timeInterval must be an xsd:duration - Warning - **New**
+- R92: The rightOperand for odrl:timeInterval must be an xsd:duration - Violation - **New**
 - R93: odrl:unitOfCount is only compatible with eq, neq - Warning - **New**
 - R94: The rightOperand for odrl:unitOfCount must be a string - Warning - **New**
 - R95: odrl:version is only compatible with eq, neq, isAnyOf, isNoneOf - Warning - **New**
