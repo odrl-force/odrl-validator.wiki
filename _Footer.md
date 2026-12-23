@@ -1,0 +1,1 @@
+Maintained by [Wout Slabbinck](https://github.com/woutslabbinck) and [Elena Molino](https://github.com/elenamolino?tab=overview&from=2026-12-01&to=2026-12-23).
