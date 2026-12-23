@@ -1,1 +1,1 @@
-Maintained by [Wout Slabbinck](https://github.com/woutslabbinck) and [Elena Molino](https://github.com/elenamolino?tab=overview&from=2026-12-01&to=2026-12-23).
+Made with ❤️ · Maintained by [Wout Slabbinck](https://github.com/woutslabbinck) and [Elena Molino](https://github.com/elenamolino) · © 2025 - ∞ imec & [score us](https://score.us.es/about-the-project/) · [MIT License](https://github.com/odrl-force/odrl-validator/blob/main/LICENSE.md)
