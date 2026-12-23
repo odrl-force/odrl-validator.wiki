@@ -20,7 +20,7 @@ flowchart LR
         Validation["ODRL Validation\n(Syntactic & Semantic)"]
         ConflictDetection["Conflict Detection"]
 
-        Atomization --> Validation
+        Normalization --> Validation
         Validation --> ConflictDetection
     end
 
