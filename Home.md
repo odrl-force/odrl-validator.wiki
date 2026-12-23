@@ -32,4 +32,4 @@ flowchart LR
 ```
 
 
-[REQUIREMENTS](https://github.com/elenamolino/odrl-validator/wiki/Requirements)
+The requirements of the ODRL Validator 2.0 are in [docs/Requirements.md](https://github.com/odrl-force/odrl-validator/blob/main/docs/Requirements.md).
