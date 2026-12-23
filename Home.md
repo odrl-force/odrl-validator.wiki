@@ -16,7 +16,7 @@ flowchart LR
     end
 
     subgraph ODRLValidator["ODRL Validator"]
-        Atomization["Atomization"]
+        Normalization["Normalization"]
         Validation["ODRL Validation\n(Syntactic & Semantic)"]
         ConflictDetection["Conflict Detection"]
 
